@@ -17,7 +17,7 @@ function Counter() {
     async function playSound(){
         try{
             await player.seekTo(0);
-            player.play();
+            await player.play();
         } catch (e) {
             console.log(e);
         }
