@@ -6,11 +6,6 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
     "updates": {
       "fallbackToCacheTimeout": 0
     },
@@ -34,6 +29,9 @@
       "eas": {
         "projectId": "a02eb6bd-14e3-4726-9859-d3d0fa64b3c9"
       }
-    }
+    },
+    "plugins": [
+      "expo-asset"
+    ]
   }
 }

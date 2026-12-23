@@ -4,7 +4,7 @@ import {Button, Text, Slider} from "@rneui/themed";
 import {useEffect, useRef, useState} from "react";
 import {useKeepAwake} from "expo-keep-awake";
 import * as Speech from 'expo-speech';
-import {Audio} from 'expo-av';
+import {useAudioPlayer} from 'expo-audio';
 
 function Counter() {
     /*global require, console, setInterval, clearInterval*/
@@ -12,17 +12,12 @@ function Counter() {
     const [maxCount, setMaxCount] = useState(6);
     const [maxReps, setMaxReps] = useState(10);
     const intervalRef = useRef(null);
-    const [sound, setSound] = useState(undefined);
+    const player = useAudioPlayer(require('./assets/sound/mixkit-retro-game-notification-212.wav'));
 
     async function playSound(){
         try{
-            if(sound === undefined){
-                const theSound = await Audio.Sound.createAsync(
-                require('./assets/sound/mixkit-retro-game-notification-212.wav'), { shouldPlay: true });
-                setSound(theSound);
-            } else {
-                await sound.sound.stopAsync().then(sound.sound.playAsync());
-            }
+            await player.seekTo(0);
+            player.play();
         } catch (e) {
             console.log(e);
         }
